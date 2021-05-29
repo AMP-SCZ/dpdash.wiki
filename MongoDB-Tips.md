@@ -1,6 +1,8 @@
 Search
 ------
 
+https://docs.mongodb.com/manual/reference/method/db.collection.find/
+
 * Find all collections
 > db.metadata.find()
 
