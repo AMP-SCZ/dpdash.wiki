@@ -1,3 +1,5 @@
+In the following tips, `metadata` has been used as a collection name.
+
 Search
 ------
 
