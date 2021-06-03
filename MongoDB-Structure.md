@@ -31,7 +31,7 @@ We can then locate a single document in the study-level collection like so:
 ```js
 db["80c147ab-72a2-4e9b-ba13-fae49a79e46b"].findOne()
 ```
-This will result in a single subject's document in the study-level collection.
+This will result in a single subject's document in the study-level collection. You could also use `find()` to see all subjects' documents.
 
 Fields to note:
 - `Subject ID`: The subject's ID. Required for the subject to appear on DPdash.
