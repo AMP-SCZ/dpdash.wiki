@@ -20,16 +20,29 @@ https://docs.mongodb.com/manual/reference/method/db.collection.find/
 Deletion
 --------
 
-https://stackoverflow.com/a/20492291/11932012
-
-* Delete a collection
+* Delete all documents in a collection ([remove](https://docs.mongodb.com/manual/reference/method/db.collection.remove/)]
 ```js
-> db.metadata.remove()
+> db.metadata.remove({})
 ```
 
-* Delete just one document from a collection
+* Delete all documents in a collection matching a query condition ([remove](https://docs.mongodb.com/manual/reference/method/db.collection.remove/)]
 ```js
 > db.metadata.remove({ "study": "BLS" })
+```
+
+* Delete the first document in a collection matching a query condition ([deleteOne](https://docs.mongodb.com/manual/reference/method/db.collection.deleteOne/)]
+```js
+> db.metadata.deleteOne({ "study": "BLS" })
+```
+
+* Drop a collection ([drop](https://docs.mongodb.com/manual/reference/method/db.collection.drop/))
+```js
+> db.metadata.drop()
+```
+
+* Drop a database ([dropDatabase](https://docs.mongodb.com/manual/reference/method/db.dropDatabase/))
+```js
+> db.dropDatabase()
 ```
 
 Projection
@@ -51,7 +64,7 @@ Distinct
 --------
 https://docs.mongodb.com/manual/reference/method/db.collection.distinct/
 
-* Return the distinct values for a specific field in a collection:
+* Return the distinct values for a specific field in a collection
 ```js
 > db.metadata.distinct("study")
 ```
