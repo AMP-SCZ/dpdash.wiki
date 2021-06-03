@@ -20,17 +20,17 @@ https://docs.mongodb.com/manual/reference/method/db.collection.find/
 Deletion
 --------
 
-* Delete all documents in a collection ([remove](https://docs.mongodb.com/manual/reference/method/db.collection.remove/)]
+* Delete all documents in a collection ([remove](https://docs.mongodb.com/manual/reference/method/db.collection.remove/))
 ```js
 > db.metadata.remove({})
 ```
 
-* Delete all documents in a collection matching a query condition ([remove](https://docs.mongodb.com/manual/reference/method/db.collection.remove/)]
+* Delete all documents in a collection matching a query condition ([remove](https://docs.mongodb.com/manual/reference/method/db.collection.remove/))
 ```js
 > db.metadata.remove({ "study": "BLS" })
 ```
 
-* Delete the first document in a collection matching a query condition ([deleteOne](https://docs.mongodb.com/manual/reference/method/db.collection.deleteOne/)]
+* Delete the first document in a collection matching a query condition ([deleteOne](https://docs.mongodb.com/manual/reference/method/db.collection.deleteOne/))
 ```js
 > db.metadata.deleteOne({ "study": "BLS" })
 ```
