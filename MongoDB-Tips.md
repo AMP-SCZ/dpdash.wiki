@@ -52,7 +52,7 @@ A [projection operation](https://docs.mongodb.com/manual/tutorial/project-fields
 
 * Return just the `path` and `_id` fields from all documents in the collection
 ```js
-db.metadata.find({}, { "path": 1 })
+> db.metadata.find({}, { "path": 1 })
 ```
 
 * Return just the `path` field from the first document where the field `study`'s value is `BLS`
