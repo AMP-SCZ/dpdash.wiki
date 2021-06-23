@@ -20,7 +20,7 @@ Select a chart type, and fill out the required fields. Here is a quick explanati
 
 You may add as many different charts to a report as you wish, perhaps tracking different variables or with different label groupings. You may also remove a chart with the "Remove [chart]" button.
 
-You may then save the report by clicking the "Save" icon in the bottom right corner, entering a name, and clicking "Save".
+You may then save the report by clicking the red floppy disk icon in the bottom right corner, entering a name, and clicking "Save".
 
 ![save report](https://user-images.githubusercontent.com/7234006/123138919-9abdb580-d423-11eb-8649-61f4f23dc56b.png)
 
