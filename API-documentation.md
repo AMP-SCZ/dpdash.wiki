@@ -57,7 +57,7 @@ Response:
 
 ### `/api/v1/reports`
 #### `GET`
-Get all reports the requesting user has access to (i.e. either user is owner, or report is shared to user).
+Get all reports the requesting user has access to (i.e. either the user is the owner, or the report is shared to the user).
 
 Response:
 ```js
