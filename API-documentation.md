@@ -101,7 +101,7 @@ Get total enrollment for a study.
 Response:
 ```js
 {
-  enrollment: Number    // Total enrollment for study
+  enrollment: Number    // Total enrollment for study, based on applied filter(s)
 }
 ```
 
