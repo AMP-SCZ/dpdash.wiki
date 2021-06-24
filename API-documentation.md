@@ -30,7 +30,7 @@ Add, update, delete, share, or disable<sup>§</sup> a configuration.
 | `remove`              | `POST` body               | The MongoDB ObjectId of the configuration to delete              | No*      |
 | `share`               | `POST` body               | The MongoDB ObjectId of the configuration to share               | No*      |
 | `shared`‡             | `POST` body               | An array of user IDs to whom the configuration is shared         | No‡      |
-| `disable`<sup>§</sup> | `POST` body               | The MongoDB ObjectId of the configuration to disable             | No*      |
+| `disable`<sup>§</sup> | `POST` body               | The MongoDB ObjectId of the configuration to disable<sup>§</sup> | No*      |
 
 *At least one of these is required for any action to occur. <br />
 †This object must include the keys `_id`, `readers`, `config`, `name`, and `type`. <br />
