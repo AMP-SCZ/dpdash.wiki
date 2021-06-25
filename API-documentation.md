@@ -21,7 +21,7 @@ Parameters are listed below for each API route. This is a brief explanation of t
 
 2. URL params: These are the simplest kind of parameters and are just appended to the URL with `?` first, and then `&` for subsequent params. Example: `/api/v1/studies/STUDY_ID/enrollment?start=2021-05-20&end=2021-07-20`.
 
-3. `POST` body: these go in the body of the `POST` request. Since we use `application/json` as the request `Content-Type`, the body is always passed as JSON, compatible with the JavaScript Fetch API [as documented here](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#uploading_json_data). Parameters names listed as "`POST` body" should be keys in the JSON body.
+3. `POST` body: these go in the body of the `POST` request. Since we use `application/json` as the request `Content-Type`, the body is always passed as JSON, compatible with the JavaScript Fetch API [as documented here](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#uploading_json_data). Parameter names listed as "`POST` body" should be keys in the JSON body.
 
 An asynchronous JS example of a `POST` request fetching enrollment data for a certain variable and assessment:
 ```js
