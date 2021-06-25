@@ -14,7 +14,7 @@ source ./loadenv.sh
 openssl x509 -enddate -noout -in ${state}/ssl/client/cert.pem
 ```
 
-If the date that appears following `notAfter=` is earlier than the current date, then your certificates have expired. You may regenerate them with the following script:
+If the date that appears following `notAfter=` is earlier than the current date, then your certificates have expired. You may regenerate them with the following script (in the `dpdash/singularity` directory):
 
 ```sh
 ./renewssl.sh
