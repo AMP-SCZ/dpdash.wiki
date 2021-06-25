@@ -6,7 +6,7 @@ or any manner of DPdash authentication errors, your self-signed SSL certificates
 
 > Note: the following commands must be done _outside_ of the Singularity container
 
-To check expiry dates, you may try the following.
+To check expiry date, you may try the following:
 
 ```sh
 cd dpdash/singularity
