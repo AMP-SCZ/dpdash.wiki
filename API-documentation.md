@@ -1,16 +1,45 @@
-This documentation is for a few API routes only. Other developers may feel free to document the rest of the API here as well.
-
 ## Table of contents
-- [Configurations](#configurations)
+- [Introduction](#introduction)
+- [Parameter types](#parameter-types)
+- [Configurations API](#configurations-api)
   * [`/api/v1/users/:uid/configs`](#apiv1usersuidconfigs) ([`GET`](#get), [`POST`](#post))
   * [`/api/v1/users/:uid/configs/:config_id`](#apiv1usersuidconfigsconfig_id) ([`GET`](#get-1))
   * [`/api/v1/users/:uid/config/file`](#apiv1usersuidconfigfile) ([`POST`](#post-1))
-- [Reports](#reports)
+- [Reports API](#reports-api)
   * [`/api/v1/studies/:study/enrollment`](#apiv1studiesstudyenrollment) ([`GET`](#get-2), [`POST`](#post-2))
   * [`/api/v1/reports`](#apiv1reports) ([`GET`](#get-3), [`POST`](#post-3))
   * [`/api/v1/reports/:id`](#apiv1reportsid) ([`GET`](#get-4), [`PATCH`](#patch), [`DELETE`](#delete))
 
-## Configurations
+## Introduction
+This page documents [REST API](https://restfulapi.net/) routes used internally by DPdash via [Express](https://expressjs.com/). They are not for public consumption, rather they are used by various functions within the application.
+
+This documentation is for a few API routes only. Other developers may feel free to document the rest of the API here as well.
+
+## Parameter types
+Parameters are listed below for each API route. This is a brief explanation of the types of parameters you will encounter in this document.
+1. [Express route params](https://expressjs.com/en/guide/routing.html) are URL parameters that are indicated by a colon (`:`) operator in Express routes. They go in the place of the colon-prepended keyword. Example: `/api/v1/users/:uid/config/file` will be transformed into `/api/v1/users/my-username/config/file` for `my-username` user ID.
+
+2. URL params: These are the simplest kind of parameters and are just appended to the URL with `?` first, and then `&` for subsequent params. Example: `/api/v1/studies/STUDY_ID/enrollment?start=2021-05-20&end=2021-07-20`.
+
+3. `POST` body: these go in the body of the `POST` request. Since we use `application/json` as the request `Content-Type`, the body is always passed as JSON, compatible with the JavaScript Fetch API [as documented here](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch#uploading_json_data). Parameters names listed as "`POST` body" should be keys in the JSON body.
+
+An asynchronous JS example of a `POST` request fetching enrollment data for a certain variable and assessment:
+```js
+const data = {
+  varName: 'some_variable',
+  assessment: 'assessment_containing_variable'
+};
+const res = await fetch('/api/v1/studies/STUDY_ID/enrollment', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(data),
+});
+const { enrollmentsList } = await res.json(); // Now enrollmentsList should be an array
+```
+
+## Configurations API
 ### `/api/v1/users/:uid/configs`
 #### `GET`
 Get a list of configurations that this user can access (i.e. this user is in the `readers` array for each config).
@@ -87,7 +116,7 @@ Create a configuration from JSON following [this schema](https://github.com/PRED
 
 Response: No response body, just `HTTP 200` if successful.
 
-## Reports
+## Reports API
 ### `/api/v1/studies/:study/enrollment`
 #### `GET`
 Get total enrollment for a study.
