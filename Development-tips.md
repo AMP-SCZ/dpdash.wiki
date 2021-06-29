@@ -20,7 +20,7 @@ This will launch the Singularity shell with your development directory mounted.
 
 ## Rebuilding code
 ### Server-side
-After making changes to anything inside `server/`, the backend must be recompiled with Babel and the server must be restarted for the changes to take effect.
+After making changes to anything inside `server/`, the backend must be recompiled with Babel and the app must be restarted for the changes to take effect.
 
 To do this, launch the Singularity shell and [mount your dev directory](#mount-a-dev-directory):
 ```sh
