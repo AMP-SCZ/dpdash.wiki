@@ -9,7 +9,7 @@ Here are some tips that may make development on DPdash easier.
 ## Mount a dev directory
 This is a requirement to do any development on DPdash, since everything is containerized in the Singularity container. 
 
-Make sure that in `dpdash/singularity/.env`, `DPDASH_DEV_DIR` is set to the `dpdash` root directory that you cloned from GitHub.
+Make sure that in `dpdash/singularity/.env`, `DPDASH_DEV_DIR` is set to the `dpdash` root directory that you cloned from GitHub. Also, in order to mount this path, you will need to create a `dist` directory inside of the `dpdash` root directory. It may be empty; in the container, `${state}/dpdash/dist` will be mounted atop it.
 
 Then, run the following command from the `dpdash/singularity` directory:
 ```sh
