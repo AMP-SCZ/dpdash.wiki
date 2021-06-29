@@ -60,7 +60,9 @@ This will need to be re-bundled with Webpack. Because bundling can take a long t
   },
 ```
 
-**Just make sure you uncomment them before committing with git!**
+However, the whole bundle (all lines uncommented) must be built **at least once** in your dev directory to run the app at all. So, this will only work for subsequent builds.
+
+**Also, make sure you uncomment them before committing with git!**
 
 Then, you will need to be in the Singularity shell with the [mounted dev directory](#mount-a-dev-directory):
 ```sh
