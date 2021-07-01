@@ -27,29 +27,27 @@ Additionally, we have provided a form field that is currently unused, called [`v
 Reports are stored in MongoDB according to the following structure:
 ```js
 {
-  report: {
-    _id: String,               // MongoDB ObjectId for the report
-    reportName: String,        // Report title
-    user: String,              // User ID of the creator
-    readers: Array<String>,    // Array of user IDs for sharing
-    created: Date,             // Date the report was created
-    charts: [                  // An array of chart objects, which may be empty or contain empty fields
-      {
-        title: String,                   // The title of the chart
-        chartType: String,               // The type of the chart (e.g. "bar")
-        variableSingle: String,          // A single variable name (for multi-site charts)
-        variableMulti: Array<String>,    // An array of variable names (for single-site charts)
-        valueLabels: [                   // An array of value/label mappings
-          {
-	    value: String,               // A single value/range, or a list of comma-separated values/ranges
-	    label: String,               // The label for the value(s)
-	  },
-          ...
-        ]
-      },
-      ...
-    ]
-  }
+  _id: String,               // MongoDB ObjectId for the report
+  reportName: String,        // Report title
+  user: String,              // User ID of the creator
+  readers: Array<String>,    // Array of user IDs for sharing
+  created: Date,             // Date the report was created
+  charts: [                  // An array of chart objects, which may be empty or contain empty fields
+    {
+      title: String,                   // The title of the chart
+      chartType: String,               // The type of the chart (e.g. "bar")
+      variableSingle: String,          // A single variable name (for multi-site charts)
+      variableMulti: Array<String>,    // An array of variable names (for single-site charts)
+      valueLabels: [                   // An array of value/label mappings
+        {
+          value: String,               // A single value/range, or a list of comma-separated values/ranges
+          label: String,               // The label for the value(s)
+	},
+        ...
+      ]
+    },
+    ...
+  ]
 }
 ```
 
