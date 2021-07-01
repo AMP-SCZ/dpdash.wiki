@@ -96,7 +96,7 @@ For the Enrollment Bar Chart, we process the data like this:
 2. For each unique value in the array for the `study` field, count the total number of entries via the function [`getChartDataForStudy`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/EnrollmentBarChart.jsx#L25-L37)
 3. Also for each `study`, count the number of entries for each unique `value` within that study via the function [`getCounts`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/EnrollmentBarChart.jsx#L15-L23)
 4. Create an [entry on the X-axis](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/EnrollmentBarChart.jsx#L87) for each unique `study`
-5. Per each entry on the X-axis, create a [vertically-stacked bar](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/EnrollmentBarChart.jsx#L96-L101) for each unique `value`
+5. For each entry on the X-axis, create a [vertically-stacked bar](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/EnrollmentBarChart.jsx#L96-L101) for each unique `value`
 6. Display a label for each `value` with the [percentage](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/EnrollmentBarChart.jsx#L103-L104) out of the total enrollment for that study
 
 ### Size and spacing
