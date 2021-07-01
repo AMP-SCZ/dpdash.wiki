@@ -213,6 +213,7 @@ Response:
         chartType: String,               // The type of the chart (e.g. "bar")
         variableSingle: String,          // A single variable name (for multi-site charts)
         variableMulti: Array<String>,    // An array of variable names (for single-site charts)
+        assessmentSingle: String,        // The name of the assessment containing the above variable(s)
         valueLabels: [                   // An array of value/label mappings
           {
 	    value: String,               // A single value/range, or a list of comma-separated values/ranges
