@@ -1,5 +1,14 @@
 Here are some tips for creating a new report type, based on the architecture used for the Enrollment Bar Chart.
 
+- [Architecture](#architecture)
+  - [New report form](#new-report-form)
+  - [MongoDB structure](#mongodb-structure)
+  - [View report page](#view-report-page)
+- [Charts](#charts)
+  - [Libraries](#libraries)
+  - [Data processing](#data-processing)
+  - [Size and spacing](#size-and-spacing)
+
 ## Architecture
 
 ### New report form
@@ -13,10 +22,41 @@ If a new chart type is added, it should be [added to this list](https://github.c
 
 Additionally, we have provided a form field that is currently unused, called [`variableMulti`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/ChartFormFields.jsx#L233-L259). It was intended to be used for the `category-line` chart type. However, as written, it will only work if there is only one assessment and all variables are in that assessment. If it needs to pull variables from more than one assessment, it will need to be rewritten, perhaps more like the [`valueLabels`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/ChartFormFields.jsx#L181-L218) fields.
 
+### MongoDB structure
+
+Reports are stored in MongoDB according to the following structure:
+```js
+{
+  report: {
+    _id: String,               // MongoDB ObjectId for the report
+    reportName: String,        // Report title
+    user: String,              // User ID of the creator
+    readers: Array<String>,    // Array of user IDs for sharing
+    created: Date,             // Date the report was created
+    charts: [                  // An array of chart objects, which may be empty or contain empty fields
+      {
+        title: String,                   // The title of the chart
+        chartType: String,               // The type of the chart (e.g. "bar")
+        variableSingle: String,          // A single variable name (for multi-site charts)
+        variableMulti: Array<String>,    // An array of variable names (for single-site charts)
+        valueLabels: [                   // An array of value/label mappings
+          {
+	    value: String,               // A single value/range, or a list of comma-separated values/ranges
+	    label: String,               // The label for the value(s)
+	  },
+          ...
+        ]
+      },
+      ...
+    ]
+  }
+}
+```
+
 ### View report page
 Data flow for viewing a report:
 1. User selects a study or studies on [`Report.react.js`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/Report.react.js) and clicks "Generate report".
-2. A [`GET` request is sent](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/Report.react.js#L183) to [`/api/v1/reports`](https://github.com/AMP-SCZ/dpdash/wiki/API-documentation#apiv1reports) for each chart via the function [`fetchDataForChart`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/fe-utils/reportsUtil.js#L73).
+2. A [`GET` request is sent](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/Report.react.js#L183) to [`/api/v1/reports/:id`](https://github.com/AMP-SCZ/dpdash/wiki/API-documentation#apiv1reportsid) for each chart via the function [`fetchDataForChart`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/fe-utils/reportsUtil.js#L73).
 3. If there are `valueLabels` in the returned data, raw data values will be replaced with the labels via the function [`parseValueLabels`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/fe-utils/reportsUtil.js#L41-L71).
 4. The returned data is pushed as a new object containing `{ title, data }` to the `this.state.charts` array.
 5. Each of those objects is [passed](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/Report.react.js#L319-L326) to the [`Chart.jsx`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/Chart.jsx) disambiguation component.
