@@ -15,7 +15,7 @@ Here are some tips for creating a new report type, based on the architecture use
 
 Data flow for creating a report:
 1. User submits a form, filling out the fields from [`ChartFormFields.jsx`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/ChartFormFields.jsx) (via [`EditReport.react.js`](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/EditReport.react.js#L313-L342)).
-2. The [form fields are `POST`ed](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/EditReport.react.js#L165-L212) to the [`/api/v1/reports`](https://github.com/AMP-SCZ/dpdash/wiki/API-documentation#post-3) API route.
+2. The [form fields are `POST`-ed](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/EditReport.react.js#L165-L212) to the [`/api/v1/reports`](https://github.com/AMP-SCZ/dpdash/wiki/API-documentation#post-3) API route.
 3. The form fields are [inserted](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/server/routes/index.js#L1181-L1198)  into the MongoDB database `dpdmongo` in the collection `reports`.
 
 If a new chart type is added, it should be [added to this list](https://github.com/AMP-SCZ/dpdash/blob/ffcc38a413596f845493efb3ebc7fe32c628b9a6/views/components/Reports/ChartFormFields.jsx#L103-L107), or if it is already in the list, the `disabled` prop should be removed from it. 
