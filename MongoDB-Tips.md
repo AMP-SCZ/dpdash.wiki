@@ -76,3 +76,17 @@ https://docs.mongodb.com/manual/reference/method/db.collection.distinct/
 ```js
 > db.metadata.distinct("study")
 ```
+
+
+Export
+------
+
+https://docs.mongodb.com/database-tools/mongoexport/#mongoexport
+
+* Export a collection as json or csv
+
+```js
+mongoexport --uri="mongodb://username:password@localhost:27017/idgen" --collection=subjectids --out ids.json
+
+mongoexport --uri="mongodb://username:password@localhost:27017/idgen" --collection=subjectids --out ids.csv --fields "id,site" --type=csv
+```
