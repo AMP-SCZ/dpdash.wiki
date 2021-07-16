@@ -5,14 +5,22 @@ In the following MongoDB shell commands, `metadata` has been used as a collectio
 Search
 ------
 
+* Find all collections
+
+https://docs.mongodb.com/manual/reference/method/db.getCollectionNames/
+
+```js
+db.getCollectionNames()
+```
+
 https://docs.mongodb.com/manual/reference/method/db.collection.find/
 
-* Find all collections
+* Find all documents in a collection
 ```js
 > db.metadata.find()
 ```
 
-* Find just one collection
+* Find just one document in a collection
 ```js
 > db.metadata.findOne({ "study": "BLS" })
 ```
