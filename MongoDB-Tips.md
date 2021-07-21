@@ -94,7 +94,11 @@ mongoexport --uri="mongodb://username:password@localhost:27017/idgen" --collecti
 Shell
 -----
 
-
 ```js
 mongo mongodb://username:password@localhost:27017/idgen
+```
+
+For TLS/SSL enabled `mongod` server e.g. the `mongod` that is part of DPdash:
+```js
+mongo --tls --host `hostname` --tlsCAFile ${dpstate}/ssl/ca/cacert.pem --tlsCertificateKeyFile ${dpstate}/ssl/mongo_client.pem
 ```
