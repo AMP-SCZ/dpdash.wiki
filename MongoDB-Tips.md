@@ -105,4 +105,4 @@ mongo --tls --host `hostname` --tlsCAFile ${dpstate}/ssl/ca/cacert.pem --tlsCert
 mongo --tls --tlsCAFile ${dpstate}/ssl/ca/cacert.pem --tlsCertificateKeyFile ${dpstate}/ssl/mongo_client.pem mongodb://username:password@rc-predict.partners.org:27017/dpdmongo?authSource=admin
 ```
 
-The latter command is useful for accessing a `mongod` server remotely. A use case is where the Mongo database is in a different host from the actual data.
+The latter command is useful for accessing a `mongod` server remotely. A use case is where the Mongo database lives in a different host from the actual data.
