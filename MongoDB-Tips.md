@@ -90,3 +90,11 @@ mongoexport --uri="mongodb://username:password@localhost:27017/idgen" --collecti
 
 mongoexport --uri="mongodb://username:password@localhost:27017/idgen" --collection=subjectids --out ids.csv --fields "id,site" --type=csv
 ```
+
+Shell
+-----
+
+
+```js
+mongo mongodb://username:password@localhost:27017/idgen
+```
