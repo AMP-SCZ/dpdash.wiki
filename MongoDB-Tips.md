@@ -53,10 +53,11 @@ Deletion
 > db.dropDatabase()
 ```
 
-* Drop a user ([dropDatabase](https://docs.mongodb.com/manual/reference/method/db.dropUser/))
+* Drop a user ([dropUser](https://docs.mongodb.com/manual/reference/method/db.dropUser/))
 
 ```js
 > db.dropUser("tb571")
+> db.dropAllUsers()
 ```
 
 
