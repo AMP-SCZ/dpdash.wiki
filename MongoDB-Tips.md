@@ -60,6 +60,17 @@ Deletion
 > db.dropAllUsers()
 ```
 
+Replacement
+--------
+
+* Replace an entry in collection ([replaceOne](https://docs.mongodb.com/manual/reference/method/db.collection.replaceOne/))
+
+In the case where a user has mistakenly generated an ID or given access to a site, it can be revoked as:
+
+```js
+> db.subjectids.replaceOne({ "_id" : ObjectId("613a6e0f56c48b671fc82765")}, { "_id" : ObjectId("613a6e0f56c48b671fc82765"), "id" : "CA65122", "site" : "CA", "index" : 5, "used" : false })
+
+```
 
 Projection
 --------
