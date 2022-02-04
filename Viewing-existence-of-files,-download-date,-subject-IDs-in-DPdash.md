@@ -5,3 +5,21 @@ DPdash was originally built to show numeric data only. With recent enhancements,
 * download date
 
 TBD
+
+
+1. Make subject-level CSV files with each subject's file status
+
+
+2. Make project-level csv files combining the above subject-level files
+
+
+3. Generate metadata
+
+
+4. Import to DPdash
+
+
+5. Make configuration
+
+
+6. Visualize
