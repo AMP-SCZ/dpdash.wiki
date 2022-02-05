@@ -62,3 +62,8 @@ Here is an example of a JSON file that matches the schema:
   ]
 }
 ```
+
+An image representation of the above JSON file is given below:
+
+![config_schema](https://user-images.githubusercontent.com/35086881/152660790-1b2e9206-59a1-48fa-b705-1f13c3f3943f.JPG)
+
