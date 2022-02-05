@@ -6,8 +6,16 @@ DPdash was originally built to show numeric data only. With recent enhancements,
 
 TBD
 
+### Recap of DPdash compatible files and configuration
 
-1. Make subject-level CSV files with each subject's file status
+* DPdash [importer](https://github.com/AMP-SCZ/dpimport) only recognizes CSV files named as `{Study}-{Subject}-{Assessment}-day{D1}to{D2}.csv`. 
+* The `Assessment` makes its way to the `Assessment` field and any column ID makes its way to `Variable` field.
+
+![image](https://user-images.githubusercontent.com/35086881/152662470-cba00e83-1db8-4ec3-abc1-78e3844aaf59.png)
+
+### Steps for viewing status of files
+
+1. Make subject-level CSV files with each subject's files status
 
 (write a general idea about DPdash configuration files)
 
@@ -53,6 +61,8 @@ Import all of the above to DPdash. [dpimport_data.sh](https://github.com/AMP-SCZ
 5. Make configuration
 
 This is the other tricky part of this process. We need to carefully define the configurations in DPdash so it can parse the CSV files and generate proper graphs.
+
+
 (paste Sylvain's configuration as a hidden element)
 
 6. Visualize
