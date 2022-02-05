@@ -4,7 +4,6 @@ DPdash was originally built to show numeric data only. With recent enhancements,
 * subject IDs
 * download date
 
-TBD
 
 ### Recap of DPdash compatible files and configuration
 
@@ -17,11 +16,11 @@ TBD
 
 ### Steps for viewing status of files
 
-We shall construct CSV files with columns representing status of files. For project-level files, we shall have `1, 2, 3, ...` under `day` column so each subject's status appears in one column in DPdash plots.
+We shall construct CSV files with columns representing status of files. For project-level files, we shall have `1, 2, 3, ...` under `day` column so each subject's status appears in one column in DPdash plots. The steps for this task are detailed below:
 
 1. Make subject-level CSV files with each subject's files status
 
-(write a general idea about DPdash configuration files)
+Let `LA` be the site aka `Study` name and `flowcheck` be an arbitrary `Assessment` name. Then the DPdash compatible file name is:
 
 `LA-LA00006-flowcheck-day1to1.csv`
 
@@ -31,7 +30,11 @@ We shall construct CSV files with columns representing status of files. For proj
 
 Execute [subject_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/blob/8411fde309913b080467a2a5cecb487d78d68bfd/subject_files_status_for_dpdash.py) to generate the above files. PHOENIX directories are provided in the script. In future, we shall provide it from the command line.
 
+
+
 2. Make project-level csv files combining the above subject-level files
+
+Again, let `files` be the combined `Study` name and `flowcheck` be the `Assessment` name from before. Then the DPdash compatible file name is:
 
 `files-LA-flowcheck-day1to9999.csv`
 
