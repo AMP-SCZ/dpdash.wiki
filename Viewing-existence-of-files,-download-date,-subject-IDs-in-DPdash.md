@@ -15,7 +15,7 @@ TBD
 1,,,,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,1,2021-12-15,LA
 
 
-Execute [subject_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/blob/main/subject_files_status_for_dpdash.py) to generate the above files. PHOENIX directories are provided in the script. In future, we shall provide it from the command line.
+Execute [subject_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/blob/8411fde309913b080467a2a5cecb487d78d68bfd/subject_files_status_for_dpdash.py) to generate the above files. PHOENIX directories are provided in the script. In future, we shall provide it from the command line.
 
 2. Make project-level csv files combining the above subject-level files
 
@@ -26,12 +26,27 @@ Execute [subject_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/
 2,,,,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2022-02-04,LA,LA00012
 3,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2022-02-04,LA,LA49125
 
+Execute [project_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/blob/8411fde309913b080467a2a5cecb487d78d68bfd/project_files_status_for_dpdash.py) to generate the above files. PHOENIX directories are provided in the script.
 
 3. Generate metadata
+
+This is the hack where we let DPdash treat each site as a subject as part of study `files`. `project_files_status_for_dpdash.py` will already generate the desired metadata. Here is its snapshot:
+
+`LA_metadata.csv`
+
+```
+Subject ID,Active,Consent,Study
+LA00006,1,-,LA
+LA00012,1,-,LA
+LA49125,1,-,LA
+```
+
+The `-` under consent dates are exploited to vanish top X-axis dates in DPdash graphs. Any other dates will show the top X-axis dates there.
 
 
 4. Import to DPdash
 
+Import all of the above to DPdash. [dpimport_data.sh](https://github.com/AMP-SCZ/utility/blob/8411fde309913b080467a2a5cecb487d78d68bfd/dpimport_data.sh) have good examples of import commands.
 
 5. Make configuration
 
