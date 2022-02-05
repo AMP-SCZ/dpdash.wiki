@@ -8,12 +8,16 @@ TBD
 
 ### Recap of DPdash compatible files and configuration
 
-* DPdash [importer](https://github.com/AMP-SCZ/dpimport) only recognizes CSV files named as `{Study}-{Subject}-{Assessment}-day{D1}to{D2}.csv`. 
-* The `Assessment` makes its way to the `Assessment` field and any column ID makes its way to `Variable` field.
+* DPdash [importer](https://github.com/AMP-SCZ/dpimport) only recognizes CSV files named as `{Study}-{Subject}-{Assessment}-day{D1}to{D2}.csv`.
+* Column headers in the CSV files are the variable names visualized in DPdash.
+* Each CSV file must include `| day | reftime | timeofday | weekday |` columns even if they are empty.
+* The `Assessment` makes its way to the `Assessment` field and any column header makes its way to the `Variable` field in the configuration:
 
 ![image](https://user-images.githubusercontent.com/35086881/152662470-cba00e83-1db8-4ec3-abc1-78e3844aaf59.png)
 
 ### Steps for viewing status of files
+
+We shall construct CSV files with columns representing status of files. For project-level files, we shall have `1, 2, 3, ...` under `day` column so each subject's status appears in one column in DPdash plots.
 
 1. Make subject-level CSV files with each subject's files status
 
