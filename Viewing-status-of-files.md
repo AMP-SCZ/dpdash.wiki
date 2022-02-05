@@ -57,4 +57,4 @@ This is the other tricky part of this process. We need to carefully define the c
 
 6. Visualize
 
-(insert one image)
+![LA_files](https://user-images.githubusercontent.com/35086881/152661751-cd8ef744-2b04-44bb-ae5f-67f5c022996c.JPG)
