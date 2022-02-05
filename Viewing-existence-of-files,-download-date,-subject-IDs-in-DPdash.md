@@ -9,6 +9,8 @@ TBD
 
 1. Make subject-level CSV files with each subject's file status
 
+(write a general idea about DPdash configuration files)
+
 `LA-LA00006-flowcheck-day1to1.csv`
 
 > day,reftime,timeofday,weekday,actigraphy_processed_GENERAL,actigraphy_processed_PROTECTED,actigraphy_raw_PROTECTED,actigraphy_ss_processed_GENERAL,actigraphy_ss_processed_PROTECTED,actigraphy_ss_raw_PROTECTED,eeg_processed_GENERAL,eeg_processed_PROTECTED,eeg_raw_PROTECTED,eeg_ss_processed_GENERAL,eeg_ss_processed_PROTECTED,eeg_ss_raw_PROTECTED,interviews_processed_GENERAL,interviews_processed_PROTECTED,interviews_raw_PROTECTED,interviews_ss_processed_GENERAL,interviews_ss_processed_PROTECTED,interviews_ss_raw_PROTECTED,mri_processed_GENERAL,mri_processed_PROTECTED,mri_raw_PROTECTED,mri_ss_processed_GENERAL,mri_ss_processed_PROTECTED,mri_ss_raw_PROTECTED,surveys_processed_GENERAL,surveys_processed_PROTECTED,surveys_raw_PROTECTED,mtime,site
@@ -41,7 +43,7 @@ LA00012,1,-,LA
 LA49125,1,-,LA
 ```
 
-The `-` under consent dates are exploited to vanish top X-axis dates in DPdash graphs. Any other dates will show the top X-axis dates there.
+The `-` under consent dates are exploited to vanish top X-axis dates in DPdash graphs. Any valid dates will bring back the top X-axis dates there.
 
 
 4. Import to DPdash
@@ -50,5 +52,9 @@ Import all of the above to DPdash. [dpimport_data.sh](https://github.com/AMP-SCZ
 
 5. Make configuration
 
+This is the other tricky part of this process. We need to carefully define the configurations in DPdash so it can parse the CSV files and generate proper graphs.
+(paste Sylvain's configuration as a hidden element)
 
 6. Visualize
+
+(insert one image)
