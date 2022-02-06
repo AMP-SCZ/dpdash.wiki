@@ -28,7 +28,7 @@ Let `LA` be the site aka `Study` name and `flowcheck` be an arbitrary `Assessmen
 1,,,,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,1,0,0,1,2021-12-15,LA
 
 
-Execute [subject_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/blob/8411fde309913b080467a2a5cecb487d78d68bfd/subject_files_status_for_dpdash.py) to generate the above files. PHOENIX directories are provided in the script. In future, we shall provide it from the command line.
+Execute [subject_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/blob/8411fde309913b080467a2a5cecb487d78d68bfd/subject_files_status_for_dpdash.py) to generate the above files. PHOENIX directory is defined in the script. In future, we shall provide it from the command line.
 
 
 
@@ -43,7 +43,7 @@ Again, let `files` be the combined `Study` name and `flowcheck` be the `Assessme
 2,,,,0,0,0,0,0,0,0,0,1,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2022-02-04,LA,LA00012
 3,,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,2022-02-04,LA,LA49125
 
-Execute [project_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/blob/8411fde309913b080467a2a5cecb487d78d68bfd/project_files_status_for_dpdash.py) to generate the above files. PHOENIX directories are provided in the script.
+Execute [project_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/blob/8411fde309913b080467a2a5cecb487d78d68bfd/project_files_status_for_dpdash.py) to generate the above files.
 
 * 3. Generate metadata
 
