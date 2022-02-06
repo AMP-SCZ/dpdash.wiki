@@ -47,7 +47,7 @@ Execute [project_files_status_for_dpdash.py](https://github.com/AMP-SCZ/utility/
 
 * 3. Generate metadata
 
-This is the hack where we let DPdash treat each site as a subject as part of study `files`. `project_files_status_for_dpdash.py` will already generate the desired metadata. Here is its snapshot:
+For each `Study` files imported to DPdash, a corresponding `{Study}_metadata.csv` file should also be imported. If not, some DPdash functionalities will not work. So far we have defined two studies--`LA` and `files`. Their corresponding metadata files are:
 
 `LA_metadata.csv`
 
@@ -58,7 +58,14 @@ LA00012,1,-,LA
 LA49125,1,-,LA
 ```
 
-The `-` under consent dates are exploited to vanish top X-axis dates in DPdash graphs. Any valid dates will bring back the top X-axis dates there.
+`files_metadata.csv`
+
+```
+Subject ID,Active,Consent,Study
+LA,1,-,files
+```
+
+`project_files_status_for_dpdash.py` will already generate the desired metadata. The `-` under consent dates are exploited to vanish top X-axis dates in DPdash graphs. Any valid dates under consent dates will bring back the top X-axis dates in DPdash graphs.
 
 
 * 4. Import to DPdash
@@ -67,10 +74,7 @@ Import all of the above to DPdash. [dpimport_data.sh](https://github.com/AMP-SCZ
 
 * 5. Make configuration
 
-This is the other tricky part of this process. We need to carefully define the configurations in DPdash so it can parse the CSV files and generate proper graphs.
-
-
-(paste Sylvain's configuration as a hidden element)
+This is the other tricky part of this process. We need to carefully define the configurations in DPdash so it can parse the CSV files and generate proper graphs. 
 
 * 6. Visualize
 
