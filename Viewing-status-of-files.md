@@ -74,7 +74,7 @@ Import all of the above to DPdash. [dpimport_data.sh](https://github.com/AMP-SCZ
 
 * 5. Make configuration
 
-This is the other tricky part of this process. We need to carefully define the configurations in DPdash so it can parse the CSV files and generate proper graphs. 
+This is the other tricky part of this process. We need to carefully define the configurations in DPdash so it can parse the CSV files and generate proper graphs. [Recap of DPdash compatible files and configuration](Recap-of-DPdash-compatible-files-and-configuration) section explains how `Assessment` and `Variable` are defined in the configuration. Another important note is that you would not have any control over the color of strings in DPdash plots. So it is okay to define their min-max as `[0,1]` e.g. `Row 1` in the snapshot.
 
 * 6. Visualize
 
