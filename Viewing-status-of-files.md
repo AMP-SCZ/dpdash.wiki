@@ -82,3 +82,5 @@ This is the other tricky part of this process. We need to carefully define the c
 * 6. Visualize
 
 ![LA_files](https://user-images.githubusercontent.com/35086881/152661751-cd8ef744-2b04-44bb-ae5f-67f5c022996c.JPG)
+
+In this visualization, green means `1` i.e. data exists and light green means vice-versa.
