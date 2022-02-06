@@ -4,6 +4,7 @@ DPdash was originally built to show numeric data only. With recent enhancements,
 * subject IDs
 * download date
 
+---
 
 ### Recap of DPdash compatible files and configuration
 
@@ -13,6 +14,8 @@ DPdash was originally built to show numeric data only. With recent enhancements,
 * The `Assessment` makes its way to the `Assessment` field and any column header makes its way to the `Variable` field in the configuration:
 
 ![image](https://user-images.githubusercontent.com/35086881/152662470-cba00e83-1db8-4ec3-abc1-78e3844aaf59.png)
+
+---
 
 ### Steps for viewing status of files
 
