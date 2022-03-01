@@ -6,7 +6,7 @@ export MONGO_PASS=""
 export GODEBUG=x509ignoreCN=0
 ```
 
-> mongoexport --ssl --sslCAFile=$state/ssl/ca/cacert.pem --sslPEMKeyFile=$state/ssl/mongo_client.pem --uri="mongodb://dpdash:$MONGO_PASS@`hostname`:27017/dpdmongo?authSource=admin" --collection=configs --query='{"name":"config_name"}' --out=/tmp/config_name.json
+> mongoexport --ssl --sslCAFile=$state/ssl/ca/cacert.pem --sslPEMKeyFile=$state/ssl/mongo_client.pem --uri="mongodb://dpdash:$MONGO_PASS@\`hostname\`:27017/dpdmongo?authSource=admin" --collection=configs --query='{"name":"config_name"}' --out=/tmp/config_name.json
 
 Replace `config_name` with the name of the configuration from `/Configure` tab of DPdash web interface.
 
