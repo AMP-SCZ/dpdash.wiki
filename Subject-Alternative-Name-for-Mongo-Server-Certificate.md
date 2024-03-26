@@ -4,14 +4,15 @@
 
 * Added `Subject Alternative Name` in [openssl.cnf](https://github.com/AMP-SCZ/dpdash/blob/10477aea5e91d4e0ba0474979de17ccf62a23413/singularity/openssl.cnf#L42) as follows:
 
-```python
-[ root_ca_extensions ]
-basicConstraints = CA:true
-keyUsage = keyCertSign, cRLSign
+```cfg
+[ server_ca_extensions ]
+basicConstraints = CA:false
+keyUsage = digitalSignature,keyEncipherment
+extendedKeyUsage = 1.3.6.1.5.5.7.3.1
 subjectAltName = @alt_names
 
 [alt_names]
-DNS = rc-predict.partners.org,predict.bwh.harvard.edu
+DNS = rc-predict.partners.org
 ```
 
 * Regenerated certificate as:
@@ -21,8 +22,8 @@ https://github.com/AMP-SCZ/dpdash/blob/10477aea5e91d4e0ba0474979de17ccf62a23413/
 * Verified the change as:
 
 ```
-cd /opt/dpdash/dpstate/ssl/ca
-openssl x509 -noout -text -in cacert.pem
+cd /opt/dpdash/dpstate/ssl/server
+openssl x509 -noout -text -in cert.pem
 ```
 
 ```
@@ -35,7 +36,7 @@ openssl x509 -noout -text -in cacert.pem
             X509v3 Key Usage: 
                 Certificate Sign, CRL Sign
             X509v3 Subject Alternative Name: 
-                DNS:rc-predict.partners.org,predict.bwh.harvard.edu
+                DNS:rc-predict.partners.org
 ...
 ...
 ```
