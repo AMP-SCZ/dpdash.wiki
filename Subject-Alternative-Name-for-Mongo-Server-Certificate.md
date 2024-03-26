@@ -1,4 +1,4 @@
-* Warning received in Mongo log:
+* Warning received in MongoDB logs:
 
 > Mar 26 12:01:50 rc-predict mongod: {"t":{"$date":"2024-03-26T12:01:50.166-04:00"},"s":"W",  "c":"NETWORK",  "id":551190,  "ctx":"main","msg":"Server certificate has no compatible Subject Alternative Name. This may prevent TLS clients from connecting","tags":["startupWarnings"]}
 
@@ -40,3 +40,14 @@ openssl x509 -noout -text -in cert.pem
 ...
 ...
 ```
+
+---
+
+* References
+
+https://serverfault.com/a/899370
+
+https://serverfault.com/a/215617
+
+https://security.stackexchange.com/a/91556
+
